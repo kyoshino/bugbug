@@ -71,8 +71,10 @@ the last 24 hours. The account behind `LANDO_ACCESS_TOKEN` needs
 `slack.post_message` is posted without Slack's link and media previews; they can
 be turned back on for a recorded message by passing `unfurl=True` to `record_message`.
 
-`bugzilla.add_comment` appends a feedback-reaction footer to every recorded comment, and
-`is_private=true` marks it security-group-only.
+`bugzilla.add_comment` records the comment text with trailing whitespace removed and adds
+nothing to it; an agent's own hooks may append lines. `is_private=true` marks the comment
+security-group-only. Readers rate Hackbot comments with Bugzilla's own Helpful / Not helpful
+buttons.
 
 When hackbot-api posts a Bugzilla comment, it puts a front matter block at the top that
 links the comment to its run:
