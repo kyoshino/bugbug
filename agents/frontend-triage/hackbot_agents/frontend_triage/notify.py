@@ -28,7 +28,7 @@ from hackbot_runtime.actions.slack import HACKBOT_UI_URL, record_message
 from hackbot_runtime.slack_kit import create_start_agent_run_button
 from slack_sdk.models.blocks import ConfirmObject
 
-from .agent import PATCH_REQUEST, PATCH_REQUEST_SEPARATOR, FrontendTriageResult
+from .agent import PATCH_REQUEST_SEPARATOR, FrontendTriageResult
 from .config import REPORTABLE_SEVERITY_CONFIDENCES, SLACK_CHANNELS
 
 logger = logging.getLogger(__name__)
@@ -125,8 +125,8 @@ def comment_from(actions: list[dict]) -> str | None:
     if not comments or comments[-1]["params"].get("is_private"):
         return None
     text = comments[-1]["params"].get("text") or ""
-    body = text.removesuffix(f"{PATCH_REQUEST_SEPARATOR}{PATCH_REQUEST}")
-    return body.strip() or None
+    body, _, _ = text.rpartition(PATCH_REQUEST_SEPARATOR)
+    return (body or text).strip() or None
 
 
 def _comment_mrkdwn(comment: str, bug_id: int) -> str:

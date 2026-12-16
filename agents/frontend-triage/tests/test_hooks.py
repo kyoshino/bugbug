@@ -8,7 +8,7 @@ hackbot_agents/frontend_triage/hooks.py.
 import pytest
 from agent_tools.registry import ToolError
 from hackbot_agents.frontend_triage.agent import (
-    PATCH_REQUEST,
+    _PATCH_REQUEST,
     patch_request_hook,
 )
 from hackbot_agents.frontend_triage.config import ENABLED_ACTION_TYPES
@@ -154,4 +154,4 @@ def test_a_comment_citing_no_owned_path_passes():
 def test_the_comment_ends_with_the_patch_request_below_a_rule():
     action = {"params": {"bug_id": BUG, "text": "Fix plan.\n"}}
     patch_request_hook(action)
-    assert action["params"]["text"] == f"Fix plan.\n\n---\n\n{PATCH_REQUEST}"
+    assert action["params"]["text"] == f"Fix plan.\n\n---\n\n{_PATCH_REQUEST}"

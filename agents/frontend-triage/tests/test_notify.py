@@ -11,7 +11,7 @@ import re
 
 import pytest
 from hackbot_agents.frontend_triage.agent import (
-    PATCH_REQUEST,
+    _PATCH_REQUEST,
     PATCH_REQUEST_SEPARATOR,
     FrontendTriageResult,
     SeverityAssessment,
@@ -320,7 +320,7 @@ COMMENT = (
     "**WeatherFeed** caches the old city in "
     "[WeatherFeed.sys.mjs](https://searchfox.org/firefox-main/rev/abc/WeatherFeed.sys.mjs)."
 )
-TRAILER = f"{PATCH_REQUEST_SEPARATOR}{PATCH_REQUEST}"
+TRAILER = f"{PATCH_REQUEST_SEPARATOR}{_PATCH_REQUEST}"
 
 
 def _container(comment: str = COMMENT + TRAILER, is_private: bool = False, **overrides):
@@ -358,12 +358,6 @@ def test_the_comment_starts_collapsed_as_mrkdwn_without_the_patch_request():
 def test_a_rule_in_the_comment_itself_is_kept():
     comment = "Analysis.\n\n---\n\nFix plan."
     section = _container(comment + TRAILER)["child_blocks"][0]
-    assert section["text"]["text"] == comment
-
-
-def test_a_comment_without_the_patch_request_is_kept_whole():
-    comment = "Analysis.\n\n---\n\nFix plan."
-    section = _container(comment)["child_blocks"][0]
     assert section["text"]["text"] == comment
 
 

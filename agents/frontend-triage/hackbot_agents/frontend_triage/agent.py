@@ -72,13 +72,13 @@ _JSON_BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.DOTALL)
 
 # Repeats the `bugzilla_webhook.bot_login` default in hackbot-api, which this agent
 # does not import; docs/hackbot/triggers.md covers what the needinfo starts.
-PATCH_REQUEST = (
+_PATCH_REQUEST = (
     "Needinfo hackbot@mozilla.tld to have a patch generated for this bug, "
     "include any questions or directions as needed in your comment."
 )
 
-# Sets the patch request apart from the analysis. `notify.comment_from` removes the
-# rule and the request from the Slack copy of the comment.
+# Sets the patch request apart from the analysis. `notify.comment_from` cuts the Slack
+# copy of the comment at the last one, so the request stays out of Slack.
 PATCH_REQUEST_SEPARATOR = "\n\n---\n\n"
 
 
@@ -89,7 +89,7 @@ def patch_request_hook(action: dict) -> None:
         return
     text = params.get("text")
     if isinstance(text, str):
-        params["text"] = f"{text.rstrip()}{PATCH_REQUEST_SEPARATOR}{PATCH_REQUEST}"
+        params["text"] = f"{text.rstrip()}{PATCH_REQUEST_SEPARATOR}{_PATCH_REQUEST}"
 
 
 class SeverityAssessment(BaseModel):
